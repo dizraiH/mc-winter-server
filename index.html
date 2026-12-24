@@ -43,7 +43,7 @@
       width: 100%;
       height: 100%;
       pointer-events: none;
-      z-index: 1;
+      z-index: 4;
     }
 
     .garland {
@@ -80,7 +80,7 @@
       z-index: 2;
       max-width: 960px;
       margin: 0 auto;
-      padding: 20px 16px 56px;
+      padding: 20px 16px 110px;
     }
 
     .mc-panel {
@@ -266,7 +266,7 @@
     .toast {
       position: fixed;
       right: 18px;
-      bottom: 18px;
+      bottom: 64px;
       z-index: 20;
       background: #102419;
       border: 2px solid var(--emerald);
@@ -447,41 +447,95 @@
     updateClocks();
     setInterval(updateClocks, 1000);
 
+    // Снегопад с накоплением сугроба внизу окна браузера
     const canvas = document.getElementById('snow-canvas');
     const ctx = canvas.getContext('2d');
+    const PIXEL_SIZE = 4;        // размер пикселя сугроба (в стиле Minecraft)
+    const MAX_DRIFT_HEIGHT = 56; // максимальная высота сугроба внизу экрана
     let snowEnabled = true;
     let flakes = [];
+    let snowPile = [];
 
-    function resizeCanvas() {
+    function resetFlake(flake, randomY = false) {
+      flake.x = Math.random() * canvas.width;
+      flake.y = randomY ? Math.random() * canvas.height : -PIXEL_SIZE * 2;
+      flake.s = 3 + Math.floor(Math.random() * 4);
+      flake.vy = 0.8 + Math.random() * 1.5;
+      flake.vx = (Math.random() - 0.5) * 0.6;
+    }
+
+    function initSnow() {
       canvas.width = window.innerWidth;
       canvas.height = window.innerHeight;
+      const cols = Math.ceil(canvas.width / PIXEL_SIZE);
+      snowPile = new Array(cols).fill(0);
+
       if (!flakes.length) {
-        flakes = Array.from({ length: 75 }, () => ({
-          x: Math.random() * canvas.width,
-          y: Math.random() * canvas.height,
-          s: 3 + Math.floor(Math.random() * 4),
-          vy: 0.7 + Math.random() * 1.4,
-          vx: (Math.random() - 0.5) * 0.6
-        }));
+        flakes = Array.from({ length: 85 }, () => {
+          const f = {};
+          resetFlake(f, true);
+          return f;
+        });
       }
     }
 
-    resizeCanvas();
-    window.addEventListener('resize', resizeCanvas);
+    function addSnowToPile(colIndex, amount) {
+      if (colIndex < 0 || colIndex >= snowPile.length) return;
+      if (snowPile[colIndex] < MAX_DRIFT_HEIGHT) {
+        snowPile[colIndex] = Math.min(MAX_DRIFT_HEIGHT, snowPile[colIndex] + amount);
+      }
+      // лёгкое сглаживание соседних пикселей, чтобы сугроб выглядел естественно
+      const left = colIndex - 1;
+      const right = colIndex + 1;
+      if (left >= 0 && snowPile[colIndex] - snowPile[left] > PIXEL_SIZE * 2) {
+        snowPile[left] += PIXEL_SIZE;
+      }
+      if (right < snowPile.length && snowPile[colIndex] - snowPile[right] > PIXEL_SIZE * 2) {
+        snowPile[right] += PIXEL_SIZE;
+      }
+    }
+
+    initSnow();
+    window.addEventListener('resize', initSnow);
 
     function drawSnow() {
       ctx.clearRect(0, 0, canvas.width, canvas.height);
+
       if (snowEnabled) {
-        ctx.fillStyle = 'rgba(225, 245, 255, 0.85)';
+        // рисуем накопленный сугроб внизу экрана
+        for (let i = 0; i < snowPile.length; i++) {
+          const h = snowPile[i];
+          if (h > 0) {
+            const x = i * PIXEL_SIZE;
+            const y = canvas.height - h;
+            ctx.fillStyle = 'rgba(225, 245, 255, 0.92)';
+            ctx.fillRect(x, y, PIXEL_SIZE, h);
+            // более светлая верхняя кромка блока снега
+            ctx.fillStyle = '#ffffff';
+            ctx.fillRect(x, y, PIXEL_SIZE, PIXEL_SIZE);
+          }
+        }
+
+        // рисуем падающие снежинки и проверяем приземление на сугроб
+        ctx.fillStyle = 'rgba(225, 245, 255, 0.88)';
         for (const f of flakes) {
           ctx.fillRect(Math.round(f.x), Math.round(f.y), f.s, f.s);
-          f.y += f.vy;
-          f.x += f.vx;
-          if (f.y > canvas.height) { f.y = -f.s; f.x = Math.random() * canvas.width; }
-          if (f.x > canvas.width) f.x = 0;
-          if (f.x < 0) f.x = canvas.width;
+
+          const col = Math.floor(f.x / PIXEL_SIZE);
+          const groundY = canvas.height - (snowPile[col] || 0);
+
+          if (f.y + f.s >= groundY) {
+            addSnowToPile(col, Math.max(2, Math.round(f.s * 0.7)));
+            resetFlake(f, false);
+          } else {
+            f.y += f.vy;
+            f.x += f.vx;
+            if (f.x > canvas.width) f.x = 0;
+            if (f.x < 0) f.x = canvas.width;
+          }
         }
       }
+
       requestAnimationFrame(drawSnow);
     }
     drawSnow();
@@ -490,6 +544,9 @@
     toggleSnowBtn.addEventListener('click', () => {
       snowEnabled = !snowEnabled;
       toggleSnowBtn.textContent = snowEnabled ? 'Снег: ВКЛ' : 'Снег: ВЫКЛ';
+      if (!snowEnabled) {
+        snowPile.fill(0);
+      }
     });
   </script>
 </body>
