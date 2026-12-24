@@ -60,4 +60,437 @@
 
     .bulb {
       width: 10px;
-      height:
+      height: 14px;
+      border-radius: 0 0 5px 5px;
+      margin-top: 4px;
+      animation: blink 1.8s infinite ease-in-out;
+    }
+    .bulb:nth-child(4n+1) { background: var(--redstone); box-shadow: 0 0 10px var(--redstone); animation-delay: 0s; }
+    .bulb:nth-child(4n+2) { background: var(--gold); box-shadow: 0 0 10px var(--gold); animation-delay: 0.4s; }
+    .bulb:nth-child(4n+3) { background: var(--emerald); box-shadow: 0 0 10px var(--emerald); animation-delay: 0.8s; }
+    .bulb:nth-child(4n+4) { background: var(--diamond); box-shadow: 0 0 10px var(--diamond); animation-delay: 1.2s; }
+
+    @keyframes blink {
+      0%, 100% { opacity: 1; transform: translateY(0); }
+      50% { opacity: 0.35; transform: translateY(2px); }
+    }
+
+    .wrap {
+      position: relative;
+      z-index: 2;
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 20px 16px 56px;
+    }
+
+    .mc-panel {
+      background: linear-gradient(180deg, var(--bg-panel) 0%, var(--bg-panel-dark) 100%);
+      border: 3px solid var(--border-dark);
+      box-shadow:
+        inset 0 0 0 2px var(--border-light),
+        0 10px 0 rgba(3, 7, 14, 0.75);
+      padding: 22px;
+      margin-bottom: 20px;
+    }
+
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .pixel-title {
+      font-family: 'Press Start 2P', monospace;
+      font-size: clamp(14px, 2.4vw, 21px);
+      line-height: 1.5;
+      color: #ffffff;
+      text-shadow: 0 4px 0 #091526, 0 0 18px rgba(82, 229, 255, 0.35);
+      margin: 0;
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .badge {
+      font-size: 13px;
+      font-weight: 600;
+      padding: 5px 10px;
+      background: rgba(8, 18, 32, 0.85);
+      border: 2px solid var(--border-light);
+      color: var(--frost);
+    }
+
+    .mc-btn {
+      font-family: 'Press Start 2P', monospace;
+      font-size: 11px;
+      line-height: 1.4;
+      padding: 12px 16px;
+      color: #fff;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(180deg, #43d678 0%, var(--emerald) 55%, var(--emerald-dark) 100%);
+      border: 3px solid #07160d;
+      box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.35), 0 4px 0 #07160d;
+      cursor: pointer;
+      transition: transform 0.08s ease;
+    }
+
+    .mc-btn:active {
+      transform: translateY(3px);
+      box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.2), 0 1px 0 #07160d;
+    }
+
+    .mc-btn.download {
+      background: linear-gradient(180deg, #4bc8f5 0%, var(--diamond-btn) 55%, var(--diamond-btn-dark) 100%);
+      border-color: #061c26;
+      box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.35), 0 4px 0 #061c26;
+    }
+
+    .mc-btn.secondary {
+      background: linear-gradient(180deg, #324f73 0%, #223854 60%, #15253a 100%);
+      border-color: #070e18;
+      box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.2), 0 4px 0 #070e18;
+    }
+
+    .ip-box {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      background: #060d18;
+      border: 2px solid #2b4766;
+      padding: 14px 16px;
+      margin-top: 16px;
+    }
+
+    .ip-label {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .ip-value {
+      font-family: 'Press Start 2P', monospace;
+      font-size: clamp(12px, 2vw, 16px);
+      color: var(--gold);
+      user-select: all;
+      word-break: break-all;
+    }
+
+    .actions-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .status-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      margin-top: 14px;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .dot {
+      width: 11px;
+      height: 11px;
+      background: var(--gold);
+      box-shadow: 0 0 8px var(--gold);
+      display: inline-block;
+    }
+    .dot.online { background: var(--emerald); box-shadow: 0 0 10px var(--emerald); }
+    .dot.offline { background: var(--redstone); box-shadow: 0 0 10px var(--redstone); }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+    }
+
+    .section-title {
+      font-family: 'Press Start 2P', monospace;
+      font-size: 13px;
+      color: var(--diamond);
+      margin: 0 0 14px;
+    }
+
+    .clock-card {
+      background: rgba(6, 13, 24, 0.85);
+      border: 2px solid var(--border-light);
+      padding: 16px;
+    }
+
+    .clock-city {
+      font-weight: 700;
+      font-size: 16px;
+      color: #fff;
+      margin-bottom: 4px;
+    }
+
+    .clock-now {
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    .countdown {
+      font-family: 'Press Start 2P', monospace;
+      font-size: clamp(12px, 1.8vw, 15px);
+      color: var(--gold);
+      line-height: 1.5;
+    }
+
+    .steps {
+      margin: 0;
+      padding-left: 20px;
+      line-height: 1.7;
+      color: var(--frost);
+    }
+
+    .steps li { margin-bottom: 8px; }
+
+    .toast {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      z-index: 20;
+      background: #102419;
+      border: 2px solid var(--emerald);
+      color: #d7ffe5;
+      padding: 12px 16px;
+      font-size: 14px;
+      opacity: 0;
+      transform: translateY(10px);
+      transition: all 0.2s ease;
+      pointer-events: none;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+  </style>
+</head>
+<body>
+  <div class="garland" aria-hidden="true">
+    <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+    <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+    <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+    <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+  </div>
+
+  <canvas id="snow-canvas"></canvas>
+
+  <main class="wrap">
+    <section class="mc-panel">
+      <div class="topbar">
+        <div>
+          <h1 class="pixel-title">WINTER SBORKA • MINECRAFT</h1>
+          <div class="badge-row">
+            <span class="badge">Forge 1.20.1</span>
+            <span class="badge">85 модов</span>
+            <span class="badge">Снежный вайб 2027</span>
+          </div>
+        </div>
+        <button id="toggle-snow" class="mc-btn secondary" type="button">Снег: ВКЛ</button>
+      </div>
+
+      <div class="ip-box">
+        <div>
+          <div class="ip-label">Фиксированный адрес сервера</div>
+          <div id="server-ip" class="ip-value">148.253.208.1:25842</div>
+        </div>
+        <div class="actions-row">
+          <button id="copy-ip" class="mc-btn" type="button">Копировать IP</button>
+          <a id="download-mods" class="mc-btn download" href="https://drive.google.com/" target="_blank" rel="noopener noreferrer">Скачать сборку</a>
+          <button id="refresh-status" class="mc-btn secondary" type="button">Обновить статус</button>
+        </div>
+      </div>
+
+      <div class="status-bar">
+        <span id="status-dot" class="dot"></span>
+        <span id="status-text">Проверяем статус сервера...</span>
+      </div>
+    </section>
+
+    <section class="mc-panel">
+      <h2 class="section-title">ОТЧЁТ ДО НОВОГО 2027 ГОДА</h2>
+      <div class="grid-2">
+        <div class="clock-card">
+          <div class="clock-city">Казахстан • Астана (UTC+5)</div>
+          <div id="now-astana" class="clock-now">Загрузка времени...</div>
+          <div id="cd-astana" class="countdown">--д --ч --м --с</div>
+        </div>
+        <div class="clock-card">
+          <div class="clock-city">Россия • Москва (UTC+3)</div>
+          <div id="now-moscow" class="clock-now">Загрузка времени...</div>
+          <div id="cd-moscow" class="countdown">--д --ч --м --с</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="mc-panel">
+      <h2 class="section-title">КАК ЗАЙТИ</h2>
+      <ol class="steps">
+        <li>Нажмите <strong>«Скачать сборку»</strong> выше, распакуйте архив и закиньте файлы в папку <code>mods</code> вашей версии <strong>Forge 1.20.1</strong>.</li>
+        <li>Откройте <strong>Сетевая игра → Добавить сервер</strong>.</li>
+        <li>Вставьте адрес <code>148.253.208.1:25842</code> и нажмите <strong>Готово</strong>.</li>
+      </ol>
+    </section>
+  </main>
+
+  <div id="toast" class="toast">IP скопирован в буфер обмена</div>
+
+  <script>
+    const SERVER_ADDRESS = '148.253.208.1:25842';
+    // Вставьте сюда прямую ссылку на архив со сборкой (Google Диск / Яндекс Диск / GitHub Releases)
+    const MODPACK_URL = 'https://drive.google.com/';
+
+    document.getElementById('download-mods').href = MODPACK_URL;
+
+    const toast = document.getElementById('toast');
+    function showToast(msg) {
+      toast.textContent = msg;
+      toast.classList.add('show');
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => toast.classList.remove('show'), 2200);
+    }
+
+    document.getElementById('copy-ip').addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(SERVER_ADDRESS);
+        showToast('Скопировано: ' + SERVER_ADDRESS);
+      } catch {
+        const tmp = document.createElement('textarea');
+        tmp.value = SERVER_ADDRESS;
+        document.body.appendChild(tmp);
+        tmp.select();
+        document.execCommand('copy');
+        tmp.remove();
+        showToast('Скопировано: ' + SERVER_ADDRESS);
+      }
+    });
+
+    async function checkStatus() {
+      const dot = document.getElementById('status-dot');
+      const text = document.getElementById('status-text');
+      dot.className = 'dot';
+      text.textContent = 'Проверяем статус сервера...';
+
+      try {
+        const res = await fetch(`https://api.mcsrvstat.us/3/${encodeURIComponent(SERVER_ADDRESS)}`, { cache: 'no-store' });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const data = await res.json();
+
+        if (data.online) {
+          const online = data.players?.online ?? 0;
+          const max = data.players?.max ?? '?';
+          dot.className = 'dot online';
+          text.textContent = `Онлайн • Игроков: ${online}/${max} • Версия: ${data.version || 'Forge 1.20.1'}`;
+        } else {
+          dot.className = 'dot offline';
+          text.textContent = 'Сервер сейчас оффлайн или запускается';
+        }
+      } catch {
+        dot.className = 'dot';
+        text.textContent = 'Не удалось получить авто-статус (проверьте подключение в игре)';
+      }
+    }
+
+    document.getElementById('refresh-status').addEventListener('click', checkStatus);
+    checkStatus();
+
+    function updateClocks() {
+      const now = new Date();
+      const targetUtcMs = Date.UTC(2027, 0, 1, 0, 0, 0);
+
+      const zones = [
+        { offsetHours: 5, nowEl: 'now-astana', cdEl: 'cd-astana' },
+        { offsetHours: 3, nowEl: 'now-moscow', cdEl: 'cd-moscow' }
+      ];
+
+      for (const z of zones) {
+        const offsetMs = z.offsetHours * 3600 * 1000;
+        const localNow = new Date(now.getTime() + offsetMs);
+        const hh = String(localNow.getUTCHours()).padStart(2, '0');
+        const mm = String(localNow.getUTCMinutes()).padStart(2, '0');
+        const ss = String(localNow.getUTCSeconds()).padStart(2, '0');
+        const dd = String(localNow.getUTCDate()).padStart(2, '0');
+        const mo = String(localNow.getUTCMonth() + 1).padStart(2, '0');
+        document.getElementById(z.nowEl).textContent = `Сейчас: ${dd}.${mo}.${localNow.getUTCFullYear()} ${hh}:${mm}:${ss}`;
+
+        const diff = targetUtcMs - (now.getTime() + offsetMs);
+        const cdEl = document.getElementById(z.cdEl);
+        if (diff <= 0) {
+          cdEl.textContent = 'С НОВЫМ 2027 ГОДОМ!';
+        } else {
+          const totalSec = Math.floor(diff / 1000);
+          const days = Math.floor(totalSec / 86400);
+          const hours = Math.floor((totalSec % 86400) / 3600);
+          const mins = Math.floor((totalSec % 3600) / 60);
+          const secs = totalSec % 60;
+          cdEl.textContent = `${days}д ${String(hours).padStart(2, '0')}ч ${String(mins).padStart(2, '0')}м ${String(secs).padStart(2, '0')}с`;
+        }
+      }
+    }
+
+    updateClocks();
+    setInterval(updateClocks, 1000);
+
+    const canvas = document.getElementById('snow-canvas');
+    const ctx = canvas.getContext('2d');
+    let snowEnabled = true;
+    let flakes = [];
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      if (!flakes.length) {
+        flakes = Array.from({ length: 75 }, () => ({
+          x: Math.random() * canvas.width,
+          y: Math.random() * canvas.height,
+          s: 3 + Math.floor(Math.random() * 4),
+          vy: 0.7 + Math.random() * 1.4,
+          vx: (Math.random() - 0.5) * 0.6
+        }));
+      }
+    }
+
+    resizeCanvas();
+    window.addEventListener('resize', resizeCanvas);
+
+    function drawSnow() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      if (snowEnabled) {
+        ctx.fillStyle = 'rgba(225, 245, 255, 0.85)';
+        for (const f of flakes) {
+          ctx.fillRect(Math.round(f.x), Math.round(f.y), f.s, f.s);
+          f.y += f.vy;
+          f.x += f.vx;
+          if (f.y > canvas.height) { f.y = -f.s; f.x = Math.random() * canvas.width; }
+          if (f.x > canvas.width) f.x = 0;
+          if (f.x < 0) f.x = canvas.width;
+        }
+      }
+      requestAnimationFrame(drawSnow);
+    }
+    drawSnow();
+
+    const toggleSnowBtn = document.getElementById('toggle-snow');
+    toggleSnowBtn.addEventListener('click', () => {
+      snowEnabled = !snowEnabled;
+      toggleSnowBtn.textContent = snowEnabled ? 'Снег: ВКЛ' : 'Снег: ВЫКЛ';
+    });
+  </script>
+</body>
+</html>
